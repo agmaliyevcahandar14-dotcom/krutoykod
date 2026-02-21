@@ -1,0 +1,59 @@
+import telebot
+from telebot import ContinueHandling
+import random
+
+bot = telebot.TeleBot("8218332495:AAGx4NL1WZVs9JD-JKgSPYtq6K5xlw18cHA")
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "Привет! Я твой Telegram бот. Я буду помогать тебе следить за экологией ! причины следить за экологией :Обеспечение кислородом: Деревья и растения выделяют кислород, которым мы дышим. * Чистая вода: Природные экосистемы фильтруют и очищают воду. * Плодородная почва: Природные процессы создают и поддерживают плодородие почвы, необходимое для выращивания продуктов питания.")
+
+@bot.message_handler(commands=['привет'])
+def send_hello(message):
+    bot.reply_to(message, "Привет! Как дела?")
+
+@bot.message_handler(commands=['пока'])
+def send_bye(message):
+    bot.reply_to(message, "Пока! Удачи!")
+
+@bot.message_handler(commands=['челедж'])
+def send_quiz(message):
+    tasks = [
+        "Проведи неделю без пластика ",
+        "Выброси мусор с улицы в мусорку ",
+        "Сегодня не используй пластиковые пакеты ",
+        "почисти улицу дома своего ",
+        "Посади дерево или цветок "
+    ]
+
+    random_task = random.choice(tasks)
+    bot.reply_to(message, random_task)
+
+@bot.message_handler(commands=['карта'])
+def send_map(message):
+
+    text = """ Пункты сдачи батареек в Баку:
+
+1. Bravo Hipermarket  проспект Гейдара Алиева, 172
+2. Bravo Market - Gənclik Mall, проспект Фатали хана Хойского
+3. Bravo Hypermarket - метро 20 Января, Тбилисский проспект
+4. Bravo - 28 Mall, проспект Азадлыг
+5. Bravo Hypermarket Əhmədli - посёлок Ахмедлы
+6. Deniz Mall Bravo Supermarket - проспект Нефтяников
+7. Zefir Mall Bravo Supermarket - Внешняя кольцевая дорога
+8. Superstore Araz - разные филиалы (Хусейн Джавид пр.)
+9. Araz Market - Ахмедли (контейнеры на входе)
+10. Azerbaijan Airlines - офисные пункты
+11. Baku White City Business Center - приём батареек
+12. Baku European Lyceum - образовательное учреждение
+13. Основные отделения AccessBank - сбор батареек
+14. Cinar Plaza - контейнеры
+15. Dalga Plaza - пункт сбора
+16. Bayil Plaza - приём батареек
+17. BEGOC Biznes Merkezi - приём батареек
+18. Serq Bazari - пункт для батареек
+"""
+
+    bot.reply_to(message, text)
+
+bot.polling()
